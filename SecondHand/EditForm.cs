@@ -12,11 +12,25 @@ namespace SecondHand
     public partial class EditForm : Form
     {
         private string conString = "Host=localhost;Port=5432;Database=secondhand;Username=postgres;Password=4sdr3423#22";
+        private int id;       
+        private bool edit;
+       
         public EditForm()
         {
             InitializeComponent();
+            edit = false;
         }
-
+        public EditForm(int id, string name, string type, string phone_number, string supplier_email)
+        {
+            InitializeComponent();
+            this.id = id;
+            edit = true;
+            textBox_supplier_name.Text = name;
+            comboBox_supplier_type.Text = type;
+            textBox_phone_number.Text = phone_number;
+            textBox_supplier_email.Text = supplier_email;
+        }
+          
         private void EditForm_Load(object sender, EventArgs e)
         {
 
@@ -37,18 +51,42 @@ namespace SecondHand
             NpgsqlConnection sqlconn = new NpgsqlConnection(conString);
             try
             {
-                sqlconn.Open();
-                NpgsqlCommand command = new NpgsqlCommand("INSERT INTO supplier " +
-                    "(supplier_name, phone_number, supplier_email, supplier_type) " +
-                    "VALUES (@supplier_name, @phone_number, @supplier_email, @supplier_type)",
-                    sqlconn);
+                if (edit)
+                {
+                    sqlconn.Open();
+                    NpgsqlCommand command = new NpgsqlCommand("UPDATE supplier " +
+                        "SET supplier_name = @supplier_name, phone_number = @phone_number, supplier_email = @supplier_email, supplier_type = @supplier_type " +
+                        "WHERE supplier_id = @supplier_id;",
+                        sqlconn);
 
-                command.Parameters.AddWithValue("supplier_name", textBox_supplier_name.Text);
-                command.Parameters.AddWithValue("phone_number", textBox_phone_number.Text);
-                command.Parameters.AddWithValue("supplier_email", textBox_supplier_email.Text);
-                command.Parameters.AddWithValue("supplier_type", comboBox_supplier_type.Text);
+                    command.Parameters.AddWithValue("supplier_name", textBox_supplier_name.Text);
+                    command.Parameters.AddWithValue("phone_number", textBox_phone_number.Text);
+                    command.Parameters.AddWithValue("supplier_email", textBox_supplier_email.Text);
+                    command.Parameters.AddWithValue("supplier_type", comboBox_supplier_type.Text);
+                    command.Parameters.AddWithValue("supplier_id", id);
 
-                command.ExecuteNonQuery();
+                    command.ExecuteNonQuery();
+
+                    Close();
+                }
+                else
+                {
+                    sqlconn.Open();
+                    NpgsqlCommand command = new NpgsqlCommand("INSERT INTO supplier " +
+                        "(supplier_name, phone_number, supplier_email, supplier_type) " +
+                        "VALUES (@supplier_name, @phone_number, @supplier_email, @supplier_type)",
+                        sqlconn);
+
+                    command.Parameters.AddWithValue("supplier_name", textBox_supplier_name.Text);
+                    command.Parameters.AddWithValue("phone_number", textBox_phone_number.Text);
+                    command.Parameters.AddWithValue("supplier_email", textBox_supplier_email.Text);
+                    command.Parameters.AddWithValue("supplier_type", comboBox_supplier_type.Text);
+
+                    command.ExecuteNonQuery();
+
+                    Close();
+                }
+                
             }
             catch (Exception ex)
             {

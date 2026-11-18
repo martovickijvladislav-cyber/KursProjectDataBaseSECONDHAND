@@ -85,6 +85,7 @@
             // comboBox_supplier_type
             // 
             comboBox_supplier_type.FormattingEnabled = true;
+            comboBox_supplier_type.Items.AddRange(new object[] { "Оптовик", "Сток-центр", "Переробник" });
             comboBox_supplier_type.Location = new Point(440, 46);
             comboBox_supplier_type.Name = "comboBox_supplier_type";
             comboBox_supplier_type.Size = new Size(151, 28);

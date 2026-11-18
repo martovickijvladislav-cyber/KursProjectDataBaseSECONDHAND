@@ -9,6 +9,8 @@ namespace SecondHand
         private DataTable table;
         private BindingSource bs = new BindingSource();
         private BindingNavigator navigator;
+        private string _tableName;
+
 
         public Form1()
         {
@@ -31,6 +33,7 @@ namespace SecondHand
 
                 bs.DataSource = table;
                 dataGridView1.DataSource = bs;
+                _tableName = TableName;
             }
         }
 
@@ -110,6 +113,118 @@ namespace SecondHand
         {
             var qe = new QueryEdit();
             qe.Show();
+
+        }
+
+        private void addToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            switch (_tableName)
+            {
+                case "supplier":
+                    var addSupplier = new EditForm();
+                    addSupplier.ShowDialog();
+                    LoadData("supplier");
+                    break;
+                case "batch":
+                    var addBatch = new EditBatchForm();
+                    addBatch.ShowDialog();
+                    LoadData("batch");
+                    break;
+                case "item":
+                    break;
+            }
+
+        }
+
+        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            NpgsqlConnection sqlconn = new NpgsqlConnection(conString);
+            try
+            {
+
+                if (dataGridView1.SelectedRows.Count >= 1)
+                {
+
+                    int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells[0].Value);
+
+                    DialogResult result = MessageBox.Show(
+                        "видалити?",
+                        "Підтверждення",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Question
+                    );
+                    if (result == DialogResult.Yes)
+                    {
+                        sqlconn.Open();
+                        NpgsqlCommand command = new NpgsqlCommand("DELETE FROM " + _tableName + // TODO: Заборонити видалення всіх рядків в таблицях де PK береться для інших таблиць як FK
+                            " WHERE " + _tableName + "_id = @id",
+                            sqlconn);
+                        command.Parameters.AddWithValue("id", id);
+                        command.ExecuteNonQuery();
+                        LoadData(_tableName);
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Виберіть рядки");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("ERORR: " + ex.Message);
+            }
+            finally
+            {
+                sqlconn.Close();
+            }
+        }
+
+        private void updateToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var row = dataGridView1.CurrentRow;
+            if (row == null)
+            {
+                MessageBox.Show("Виберіть рядок");
+                return;
+            }
+            switch (_tableName)
+            {
+                case "supplier":
+
+                    int supplierId = Convert.ToInt32(row.Cells["supplier_id"].Value);
+                    string supplierName = row.Cells["supplier_name"].Value?.ToString() ?? "";
+                    string supplierType = row.Cells["supplier_type"].Value?.ToString() ?? "";
+                    string supplierPhone = row.Cells["phone_number"].Value?.ToString() ?? "";
+                    string supplierEmail = row.Cells["supplier_email"].Value?.ToString() ?? "";
+
+                    var edit = new EditForm(supplierId, supplierName, supplierType, supplierPhone, supplierEmail);
+                    edit.ShowDialog();
+                    LoadData("supplier");
+
+                    break;
+                case "batch":
+
+                    int batchId = Convert.ToInt32(row.Cells["batch_id"].Value);
+                    int supplierIdForBatch = Convert.ToInt32(row.Cells["supplier_id"].Value);
+                    int purchaseCostBatch = Convert.ToInt32(row.Cells["purchase_cost"].Value); // TODO: в майбутньому треба змінити на decimal для цін типу 79.90
+                    int invoiceNumberBatch = Convert.ToInt32(row.Cells["purchase_cost"].Value);
+                    int batchWeight = Convert.ToInt32(row.Cells["batch_weight"].Value);
+                    DateOnly receiptDateBatch = (DateOnly)row.Cells["receipt_date"].Value;
+                    DateTime receiptDateTimeBatch = receiptDateBatch.ToDateTime(TimeOnly.MinValue);
+
+                    var editBatch = new EditBatchForm(batchId, supplierIdForBatch, purchaseCostBatch, invoiceNumberBatch, batchWeight, receiptDateTimeBatch); 
+                    editBatch.ShowDialog();
+                    LoadData("batch");
+
+                    break;
+                case "item":
+                    MessageBox.Show("Для Item \"Update\" поки не працює"); // TODO: Зробити форму для Айтем та case дописати
+                    break;
+                default:
+                    MessageBox.Show("Помилка при обранні рядка для \"Update\"");
+                    break;
+            }
+            
         }
     }
 }

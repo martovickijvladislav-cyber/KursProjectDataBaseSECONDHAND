@@ -35,12 +35,16 @@
             партіїToolStripMenuItem = new ToolStripMenuItem();
             товариToolStripMenuItem = new ToolStripMenuItem();
             партіїПостачальниківToolStripMenuItem = new ToolStripMenuItem();
+            viewToolStripMenuItem = new ToolStripMenuItem();
+            queryEditToolStripMenuItem = new ToolStripMenuItem();
+            editFormToolStripMenuItem = new ToolStripMenuItem();
+            addToolStripMenuItem = new ToolStripMenuItem();
+            deleteToolStripMenuItem = new ToolStripMenuItem();
+            updateToolStripMenuItem = new ToolStripMenuItem();
             button1 = new Button();
             dataGridView1 = new DataGridView();
             button2 = new Button();
             textBox1 = new TextBox();
-            viewToolStripMenuItem = new ToolStripMenuItem();
-            queryEditToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
@@ -98,6 +102,48 @@
             партіїПостачальниківToolStripMenuItem.Text = "партії постачальників";
             партіїПостачальниківToolStripMenuItem.Click += партіїПостачальниківToolStripMenuItem_Click;
             // 
+            // viewToolStripMenuItem
+            // 
+            viewToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { queryEditToolStripMenuItem, editFormToolStripMenuItem });
+            viewToolStripMenuItem.Name = "viewToolStripMenuItem";
+            viewToolStripMenuItem.Size = new Size(55, 24);
+            viewToolStripMenuItem.Text = "View";
+            // 
+            // queryEditToolStripMenuItem
+            // 
+            queryEditToolStripMenuItem.Name = "queryEditToolStripMenuItem";
+            queryEditToolStripMenuItem.Size = new Size(224, 26);
+            queryEditToolStripMenuItem.Text = "QueryEdit";
+            queryEditToolStripMenuItem.Click += queryEditToolStripMenuItem_Click;
+            // 
+            // editFormToolStripMenuItem
+            // 
+            editFormToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { addToolStripMenuItem, deleteToolStripMenuItem, updateToolStripMenuItem });
+            editFormToolStripMenuItem.Name = "editFormToolStripMenuItem";
+            editFormToolStripMenuItem.Size = new Size(224, 26);
+            editFormToolStripMenuItem.Text = "EditForm";
+            // 
+            // addToolStripMenuItem
+            // 
+            addToolStripMenuItem.Name = "addToolStripMenuItem";
+            addToolStripMenuItem.Size = new Size(224, 26);
+            addToolStripMenuItem.Text = "Add";
+            addToolStripMenuItem.Click += addToolStripMenuItem_Click;
+            // 
+            // deleteToolStripMenuItem
+            // 
+            deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
+            deleteToolStripMenuItem.Size = new Size(224, 26);
+            deleteToolStripMenuItem.Text = "Delete";
+            deleteToolStripMenuItem.Click += deleteToolStripMenuItem_Click;
+            // 
+            // updateToolStripMenuItem
+            // 
+            updateToolStripMenuItem.Name = "updateToolStripMenuItem";
+            updateToolStripMenuItem.Size = new Size(224, 26);
+            updateToolStripMenuItem.Text = "Update";
+            updateToolStripMenuItem.Click += updateToolStripMenuItem_Click;
+            // 
             // button1
             // 
             button1.Location = new Point(630, 377);
@@ -134,20 +180,6 @@
             textBox1.Size = new Size(125, 27);
             textBox1.TabIndex = 4;
             // 
-            // viewToolStripMenuItem
-            // 
-            viewToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { queryEditToolStripMenuItem });
-            viewToolStripMenuItem.Name = "viewToolStripMenuItem";
-            viewToolStripMenuItem.Size = new Size(55, 24);
-            viewToolStripMenuItem.Text = "View";
-            // 
-            // queryEditToolStripMenuItem
-            // 
-            queryEditToolStripMenuItem.Name = "queryEditToolStripMenuItem";
-            queryEditToolStripMenuItem.Size = new Size(224, 26);
-            queryEditToolStripMenuItem.Text = "QueryEdit";
-            queryEditToolStripMenuItem.Click += queryEditToolStripMenuItem_Click;
-            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -182,5 +214,9 @@
         private TextBox textBox1;
         private ToolStripMenuItem viewToolStripMenuItem;
         private ToolStripMenuItem queryEditToolStripMenuItem;
+        private ToolStripMenuItem editFormToolStripMenuItem;
+        private ToolStripMenuItem addToolStripMenuItem;
+        private ToolStripMenuItem deleteToolStripMenuItem;
+        private ToolStripMenuItem updateToolStripMenuItem;
     }
 }

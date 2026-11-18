@@ -39,10 +39,10 @@
             // dataGridViewQueryEdit
             // 
             dataGridViewQueryEdit.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewQueryEdit.Location = new Point(12, 107);
+            dataGridViewQueryEdit.Location = new Point(12, 138);
             dataGridViewQueryEdit.Name = "dataGridViewQueryEdit";
             dataGridViewQueryEdit.RowHeadersWidth = 51;
-            dataGridViewQueryEdit.Size = new Size(776, 331);
+            dataGridViewQueryEdit.Size = new Size(776, 300);
             dataGridViewQueryEdit.TabIndex = 0;
             // 
             // TestInput
