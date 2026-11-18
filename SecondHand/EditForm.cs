@@ -12,9 +12,9 @@ namespace SecondHand
     public partial class EditForm : Form
     {
         private string conString = "Host=localhost;Port=5432;Database=secondhand;Username=postgres;Password=4sdr3423#22";
-        private int id;       
+        private int id;
         private bool edit;
-       
+
         public EditForm()
         {
             InitializeComponent();
@@ -30,7 +30,7 @@ namespace SecondHand
             textBox_phone_number.Text = phone_number;
             textBox_supplier_email.Text = supplier_email;
         }
-          
+
         private void EditForm_Load(object sender, EventArgs e)
         {
 
@@ -86,7 +86,7 @@ namespace SecondHand
 
                     Close();
                 }
-                
+
             }
             catch (Exception ex)
             {
@@ -96,6 +96,11 @@ namespace SecondHand
             {
                 sqlconn.Close();
             }
+        }
+
+        private void button_Cancel_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }

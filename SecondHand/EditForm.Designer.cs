@@ -59,6 +59,7 @@
             button_Cancel.TabIndex = 1;
             button_Cancel.Text = "Cancel";
             button_Cancel.UseVisualStyleBackColor = true;
+            button_Cancel.Click += button_Cancel_Click;
             // 
             // textBox_phone_number
             // 

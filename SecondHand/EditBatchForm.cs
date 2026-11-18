@@ -108,7 +108,7 @@ namespace SecondHand
                     Close();
                 }
             }
-            else
+            else // для Add
             {
                 if (!int.TryParse(purchaseCostEditBatchFormTextBox.Text, out int purchaseCost))
                 {
@@ -134,7 +134,7 @@ namespace SecondHand
                 using (NpgsqlConnection sqlconn = new NpgsqlConnection(_conString))
                 {
                     sqlconn.Open();
-                    NpgsqlCommand command = new NpgsqlCommand("INSERT INTO batch " 
+                    NpgsqlCommand command = new NpgsqlCommand("INSERT INTO batch "
                         + "(purchase_cost, receipt_date, invoice_number, batch_weight, supplier_id) " +
                         "VALUES (@purchase_cost, @receipt_date, @invoice_number, @batch_weight, @supplier_id)",
                         sqlconn);
@@ -150,6 +150,11 @@ namespace SecondHand
                     Close();
                 }
             }
+        }
+
+        private void CancelEditBatchFormButton_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }

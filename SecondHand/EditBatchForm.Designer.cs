@@ -102,6 +102,7 @@
             CancelEditBatchFormButton.TabIndex = 6;
             CancelEditBatchFormButton.Text = "Cancel";
             CancelEditBatchFormButton.UseVisualStyleBackColor = true;
+            CancelEditBatchFormButton.Click += CancelEditBatchFormButton_Click;
             // 
             // label1
             // 

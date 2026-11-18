@@ -207,10 +207,10 @@ namespace SecondHand
                     int batchId = Convert.ToInt32(row.Cells["batch_id"].Value);
                     int supplierIdForBatch = Convert.ToInt32(row.Cells["supplier_id"].Value);
                     int purchaseCostBatch = Convert.ToInt32(row.Cells["purchase_cost"].Value); // TODO: в майбутньому треба змінити на decimal для цін типу 79.90
-                    int invoiceNumberBatch = Convert.ToInt32(row.Cells["purchase_cost"].Value);
+                    int invoiceNumberBatch = Convert.ToInt32(row.Cells["invoice_number"].Value);
                     int batchWeight = Convert.ToInt32(row.Cells["batch_weight"].Value);
                     DateOnly receiptDateBatch = (DateOnly)row.Cells["receipt_date"].Value;
-                    DateTime receiptDateTimeBatch = receiptDateBatch.ToDateTime(TimeOnly.MinValue);
+                    DateTime receiptDateTimeBatch = receiptDateBatch.ToDateTime(TimeOnly.MinValue); // перетворення з DateOnly в DateTime  
 
                     var editBatch = new EditBatchForm(batchId, supplierIdForBatch, purchaseCostBatch, invoiceNumberBatch, batchWeight, receiptDateTimeBatch); 
                     editBatch.ShowDialog();
