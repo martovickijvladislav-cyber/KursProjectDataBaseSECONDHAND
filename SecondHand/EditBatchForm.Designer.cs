@@ -67,6 +67,7 @@
             // 
             // supplierEditBatchFormСomboBox
             // 
+            supplierEditBatchFormСomboBox.DropDownStyle = ComboBoxStyle.DropDownList;
             supplierEditBatchFormСomboBox.FormattingEnabled = true;
             supplierEditBatchFormСomboBox.Location = new Point(495, 104);
             supplierEditBatchFormСomboBox.Name = "supplierEditBatchFormСomboBox";

@@ -37,16 +37,6 @@ namespace SecondHand
             }
         }
 
-        private void menuStrip2_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
-        {
-
-        }
-
-        private void таблиціToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void поставщикиToolStripMenuItem_Click(object sender, EventArgs e)
         {
             LoadData("supplier");
@@ -62,10 +52,7 @@ namespace SecondHand
             LoadData("item");
         }
 
-        private void Form1_Load(object sender, EventArgs e)
-        {
 
-        }
 
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -121,7 +108,7 @@ namespace SecondHand
             switch (_tableName)
             {
                 case "supplier":
-                    var addSupplier = new EditForm();
+                    var addSupplier = new EditSupplierForm();
                     addSupplier.ShowDialog();
                     LoadData("supplier");
                     break;
@@ -131,6 +118,9 @@ namespace SecondHand
                     LoadData("batch");
                     break;
                 case "item":
+                    var addItem = new EditItemForm();
+                    addItem.ShowDialog();
+                    LoadData("item");
                     break;
             }
 
@@ -141,33 +131,32 @@ namespace SecondHand
             NpgsqlConnection sqlconn = new NpgsqlConnection(conString);
             try
             {
-
-                if (dataGridView1.SelectedRows.Count >= 1)
+                var row = dataGridView1.CurrentRow;
+                if (row == null)
                 {
-
-                    int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells[0].Value);
-
-                    DialogResult result = MessageBox.Show(
-                        "видалити?",
-                        "Підтверждення",
-                        MessageBoxButtons.YesNo,
-                        MessageBoxIcon.Question
-                    );
-                    if (result == DialogResult.Yes)
-                    {
-                        sqlconn.Open();
-                        NpgsqlCommand command = new NpgsqlCommand("DELETE FROM " + _tableName + // TODO: Заборонити видалення всіх рядків в таблицях де PK береться для інших таблиць як FK
-                            " WHERE " + _tableName + "_id = @id",
-                            sqlconn);
-                        command.Parameters.AddWithValue("id", id);
-                        command.ExecuteNonQuery();
-                        LoadData(_tableName);
-                    }
+                    MessageBox.Show("Виберіть рядок");
+                    return;
                 }
-                else
+
+                int id = Convert.ToInt32(row.Cells[_tableName + "_id"].Value);
+
+                DialogResult result = MessageBox.Show(
+                    "видалити?",
+                    "Підтверждення",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question
+                );
+                if (result == DialogResult.Yes)
                 {
-                    MessageBox.Show("Виберіть рядки");
+                    sqlconn.Open();
+                    NpgsqlCommand command = new NpgsqlCommand("DELETE FROM " + _tableName + // TODO: Заборонити видалення всіх рядків в таблицях де PK береться для інших таблиць як FK
+                        " WHERE " + _tableName + "_id = @id",
+                        sqlconn);
+                    command.Parameters.AddWithValue("id", id);
+                    command.ExecuteNonQuery();
+                    LoadData(_tableName);
                 }
+
             }
             catch (Exception ex)
             {
@@ -197,7 +186,7 @@ namespace SecondHand
                     string supplierPhone = row.Cells["phone_number"].Value?.ToString() ?? "";
                     string supplierEmail = row.Cells["supplier_email"].Value?.ToString() ?? "";
 
-                    var edit = new EditForm(supplierId, supplierName, supplierType, supplierPhone, supplierEmail);
+                    var edit = new EditSupplierForm(supplierId, supplierName, supplierType, supplierPhone, supplierEmail);
                     edit.ShowDialog();
                     LoadData("supplier");
 
@@ -212,19 +201,37 @@ namespace SecondHand
                     DateOnly receiptDateBatch = (DateOnly)row.Cells["receipt_date"].Value;
                     DateTime receiptDateTimeBatch = receiptDateBatch.ToDateTime(TimeOnly.MinValue); // перетворення з DateOnly в DateTime  
 
-                    var editBatch = new EditBatchForm(batchId, supplierIdForBatch, purchaseCostBatch, invoiceNumberBatch, batchWeight, receiptDateTimeBatch); 
+                    var editBatch = new EditBatchForm(batchId, supplierIdForBatch, purchaseCostBatch, invoiceNumberBatch, batchWeight, receiptDateTimeBatch);
                     editBatch.ShowDialog();
                     LoadData("batch");
 
                     break;
                 case "item":
-                    MessageBox.Show("Для Item \"Update\" поки не працює"); // TODO: Зробити форму для Айтем та case дописати
+
+                    int item_id = Convert.ToInt32(row.Cells["item_id"].Value);
+                    string item_condition = row.Cells["item_condition"].Value.ToString();
+                    string item_size = row.Cells["item_size"].Value.ToString();
+                    int initial_price = Convert.ToInt32(row.Cells["initial_price"].Value);
+                    int current_price = Convert.ToInt32(row.Cells["current_price"].Value);
+                    DateOnly listing_date = (DateOnly)row.Cells["listing_date"].Value;
+                    DateTime listing_dateTime = listing_date.ToDateTime(TimeOnly.MinValue);
+                    string item_status = row.Cells["item_status"].Value.ToString();
+                    int batch_id = Convert.ToInt32(row.Cells["batch_id"].Value);
+
+                    var editItem = new EditItemForm(item_id, item_condition, item_size, initial_price, current_price, listing_dateTime, item_status, batch_id);
+                    editItem.ShowDialog();
+                    LoadData("item");
                     break;
                 default:
                     MessageBox.Show("Помилка при обранні рядка для \"Update\"");
                     break;
             }
-            
+
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

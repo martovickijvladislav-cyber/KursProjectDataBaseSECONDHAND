@@ -72,7 +72,6 @@
             таблиціToolStripMenuItem.Name = "таблиціToolStripMenuItem";
             таблиціToolStripMenuItem.Size = new Size(78, 24);
             таблиціToolStripMenuItem.Text = "Таблиці";
-            таблиціToolStripMenuItem.Click += таблиціToolStripMenuItem_Click;
             // 
             // поставщикиToolStripMenuItem
             // 
@@ -112,7 +111,7 @@
             // queryEditToolStripMenuItem
             // 
             queryEditToolStripMenuItem.Name = "queryEditToolStripMenuItem";
-            queryEditToolStripMenuItem.Size = new Size(224, 26);
+            queryEditToolStripMenuItem.Size = new Size(157, 26);
             queryEditToolStripMenuItem.Text = "QueryEdit";
             queryEditToolStripMenuItem.Click += queryEditToolStripMenuItem_Click;
             // 
@@ -120,27 +119,27 @@
             // 
             editFormToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { addToolStripMenuItem, deleteToolStripMenuItem, updateToolStripMenuItem });
             editFormToolStripMenuItem.Name = "editFormToolStripMenuItem";
-            editFormToolStripMenuItem.Size = new Size(224, 26);
+            editFormToolStripMenuItem.Size = new Size(157, 26);
             editFormToolStripMenuItem.Text = "EditForm";
             // 
             // addToolStripMenuItem
             // 
             addToolStripMenuItem.Name = "addToolStripMenuItem";
-            addToolStripMenuItem.Size = new Size(224, 26);
+            addToolStripMenuItem.Size = new Size(141, 26);
             addToolStripMenuItem.Text = "Add";
             addToolStripMenuItem.Click += addToolStripMenuItem_Click;
             // 
             // deleteToolStripMenuItem
             // 
             deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
-            deleteToolStripMenuItem.Size = new Size(224, 26);
+            deleteToolStripMenuItem.Size = new Size(141, 26);
             deleteToolStripMenuItem.Text = "Delete";
             deleteToolStripMenuItem.Click += deleteToolStripMenuItem_Click;
             // 
             // updateToolStripMenuItem
             // 
             updateToolStripMenuItem.Name = "updateToolStripMenuItem";
-            updateToolStripMenuItem.Size = new Size(224, 26);
+            updateToolStripMenuItem.Size = new Size(141, 26);
             updateToolStripMenuItem.Text = "Update";
             updateToolStripMenuItem.Click += updateToolStripMenuItem_Click;
             // 
@@ -160,8 +159,10 @@
             dataGridView1.Location = new Point(12, 31);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView1.Size = new Size(776, 340);
             dataGridView1.TabIndex = 2;
+            dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
             // button2
             // 

@@ -1,6 +1,6 @@
 ﻿namespace SecondHand
 {
-    partial class EditForm
+    partial class EditSupplierForm
     {
         /// <summary>
         /// Required designer variable.
@@ -67,7 +67,6 @@
             textBox_phone_number.Name = "textBox_phone_number";
             textBox_phone_number.Size = new Size(202, 27);
             textBox_phone_number.TabIndex = 2;
-            textBox_phone_number.TextChanged += textBox1_TextChanged;
             // 
             // textBox_supplier_email
             // 
@@ -110,7 +109,6 @@
             label1.Size = new Size(105, 20);
             label1.TabIndex = 7;
             label1.Text = "supplier_email";
-            label1.Click += label1_Click;
             // 
             // label2
             // 
@@ -138,7 +136,7 @@
             label4.TabIndex = 10;
             label4.Text = "supplier_name";
             // 
-            // EditForm
+            // EditSupplierForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -154,9 +152,8 @@
             Controls.Add(textBox_phone_number);
             Controls.Add(button_Cancel);
             Controls.Add(button_OK);
-            Name = "EditForm";
-            Text = "EditForm";
-            Load += EditForm_Load;
+            Name = "EditSupplierForm";
+            Text = "EditSupplierForm";
             ResumeLayout(false);
             PerformLayout();
         }

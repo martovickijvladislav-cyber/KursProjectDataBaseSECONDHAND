@@ -66,28 +66,28 @@ namespace SecondHand
 
         private void okEditBatchFormButton_Click(object sender, EventArgs e)
         {
+            if (!int.TryParse(purchaseCostEditBatchFormTextBox.Text, out int purchaseCost))
+            {
+                MessageBox.Show("Введіть число до \"purchaseCost\"");
+                return;
+            }
+            if (!int.TryParse(batchWeightEditBatchFormTextBox.Text, out int batchWeight))
+            {
+                MessageBox.Show("Введіть число до \"batchWeight\"");
+                return;
+            }
+            if (!int.TryParse(invoiceNumberEditBatchFormTextBox.Text, out int invoiceNumber))
+            {
+                MessageBox.Show("Введіть число до \"invoiceNumber\"");
+                return;
+            }
+            if (supplierEditBatchFormСomboBox.SelectedValue == null)
+            {
+                MessageBox.Show("Оберіть \"supplier\"");
+                return;
+            }
             if (_edit) // для змінни
             {
-                if (!int.TryParse(purchaseCostEditBatchFormTextBox.Text, out int purchaseCost))
-                {
-                    MessageBox.Show("Введіть число до \"purchaseCost\"");
-                    return;
-                }
-                if (!int.TryParse(batchWeightEditBatchFormTextBox.Text, out int batchWeight))
-                {
-                    MessageBox.Show("Введіть число до \"batchWeight\"");
-                    return;
-                }
-                if (!int.TryParse(invoiceNumberEditBatchFormTextBox.Text, out int invoiceNumber))
-                {
-                    MessageBox.Show("Введіть число до \"invoiceNumber\"");
-                    return;
-                }
-                if (supplierEditBatchFormСomboBox.SelectedValue == null)
-                {
-                    MessageBox.Show("Оберіть \"supplier\"");
-                    return;
-                }
                 using (NpgsqlConnection sqlconn = new NpgsqlConnection(_conString))
                 {
                     sqlconn.Open();
@@ -110,27 +110,6 @@ namespace SecondHand
             }
             else // для Add
             {
-                if (!int.TryParse(purchaseCostEditBatchFormTextBox.Text, out int purchaseCost))
-                {
-                    MessageBox.Show("Введіть число до \"purchaseCost\"");
-                    return;
-                }
-                if (!int.TryParse(batchWeightEditBatchFormTextBox.Text, out int batchWeight))
-                {
-                    MessageBox.Show("Введіть число до \"batchWeight\"");
-                    return;
-                }
-                if (!int.TryParse(invoiceNumberEditBatchFormTextBox.Text, out int invoiceNumber))
-                {
-                    MessageBox.Show("Введіть число до \"invoiceNumber\"");
-                    return;
-                }
-                if (supplierEditBatchFormСomboBox.SelectedValue == null)
-                {
-                    MessageBox.Show("Оберіть \"supplier\"");
-                    return;
-                }
-
                 using (NpgsqlConnection sqlconn = new NpgsqlConnection(_conString))
                 {
                     sqlconn.Open();
