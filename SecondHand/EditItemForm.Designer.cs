@@ -44,6 +44,10 @@
             label2 = new Label();
             textBoxInitialPrice = new TextBox();
             label4 = new Label();
+            textBoxItemNameEditItemForm = new TextBox();
+            comboBoxItemCategoryEditItemForm = new ComboBox();
+            label5 = new Label();
+            label6 = new Label();
             SuspendLayout();
             // 
             // comboBoxItemSize
@@ -187,11 +191,49 @@
             label4.TabIndex = 16;
             label4.Text = "Initial Price";
             // 
+            // textBoxItemNameEditItemForm
+            // 
+            textBoxItemNameEditItemForm.Location = new Point(430, 248);
+            textBoxItemNameEditItemForm.Name = "textBoxItemNameEditItemForm";
+            textBoxItemNameEditItemForm.Size = new Size(125, 27);
+            textBoxItemNameEditItemForm.TabIndex = 17;
+            // 
+            // comboBoxItemCategoryEditItemForm
+            // 
+            comboBoxItemCategoryEditItemForm.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxItemCategoryEditItemForm.FormattingEnabled = true;
+            comboBoxItemCategoryEditItemForm.Location = new Point(594, 248);
+            comboBoxItemCategoryEditItemForm.Name = "comboBoxItemCategoryEditItemForm";
+            comboBoxItemCategoryEditItemForm.Size = new Size(151, 28);
+            comboBoxItemCategoryEditItemForm.TabIndex = 18;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(430, 225);
+            label5.Name = "label5";
+            label5.Size = new Size(83, 20);
+            label5.TabIndex = 19;
+            label5.Text = "Item Name";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(594, 221);
+            label6.Name = "label6";
+            label6.Size = new Size(101, 20);
+            label6.TabIndex = 20;
+            label6.Text = "item category";
+            // 
             // EditItemForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(label6);
+            Controls.Add(label5);
+            Controls.Add(comboBoxItemCategoryEditItemForm);
+            Controls.Add(textBoxItemNameEditItemForm);
             Controls.Add(label4);
             Controls.Add(textBoxInitialPrice);
             Controls.Add(label2);
@@ -232,5 +274,9 @@
         private Label label2;
         private TextBox textBoxInitialPrice;
         private Label label4;
+        private TextBox textBoxItemNameEditItemForm;
+        private ComboBox comboBoxItemCategoryEditItemForm;
+        private Label label5;
+        private Label label6;
     }
 }
