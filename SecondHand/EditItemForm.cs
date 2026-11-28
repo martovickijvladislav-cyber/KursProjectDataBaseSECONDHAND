@@ -26,7 +26,7 @@ namespace SecondHand
 
             using (NpgsqlConnection sqlconn = new NpgsqlConnection(_conString))
             {
-                NpgsqlDataAdapter adapterBatch = new NpgsqlDataAdapter("SELECT batch_id " +
+                NpgsqlDataAdapter adapterBatch = new NpgsqlDataAdapter("SELECT batch_id, invoice_number " +
                     "FROM batch", sqlconn);
 
                 DataTable dtBatch = new DataTable();
@@ -34,6 +34,7 @@ namespace SecondHand
                 adapterBatch.Fill(dtBatch);
                 comboBoxBatchNameEditItemForm.DataSource = dtBatch;
                 comboBoxBatchNameEditItemForm.ValueMember = "batch_id";
+                comboBoxBatchNameEditItemForm.DisplayMember = "invoice_number";
                 comboBoxBatchNameEditItemForm.SelectedValue = _batchId;
 
                 NpgsqlDataAdapter adapterItem = new NpgsqlDataAdapter("SELECT DISTINCT item_size " + 

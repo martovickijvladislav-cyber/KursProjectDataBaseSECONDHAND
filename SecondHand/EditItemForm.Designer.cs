@@ -48,6 +48,7 @@
             // 
             // comboBoxItemSize
             // 
+            comboBoxItemSize.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBoxItemSize.FormattingEnabled = true;
             comboBoxItemSize.Location = new Point(430, 80);
             comboBoxItemSize.Name = "comboBoxItemSize";
@@ -65,6 +66,7 @@
             // 
             // comboBoxItemCondition
             // 
+            comboBoxItemCondition.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBoxItemCondition.FormattingEnabled = true;
             comboBoxItemCondition.Location = new Point(430, 135);
             comboBoxItemCondition.Name = "comboBoxItemCondition";
@@ -102,6 +104,7 @@
             // 
             // comboBoxItemStatusEditItemForm
             // 
+            comboBoxItemStatusEditItemForm.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBoxItemStatusEditItemForm.FormattingEnabled = true;
             comboBoxItemStatusEditItemForm.Location = new Point(430, 190);
             comboBoxItemStatusEditItemForm.Name = "comboBoxItemStatusEditItemForm";
@@ -119,6 +122,7 @@
             // 
             // comboBoxBatchNameEditItemForm
             // 
+            comboBoxBatchNameEditItemForm.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBoxBatchNameEditItemForm.FormattingEnabled = true;
             comboBoxBatchNameEditItemForm.Location = new Point(151, 190);
             comboBoxBatchNameEditItemForm.Name = "comboBoxBatchNameEditItemForm";
@@ -128,11 +132,11 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(239, 165);
+            label1.Location = new Point(191, 167);
             label1.Name = "label1";
-            label1.Size = new Size(63, 20);
+            label1.Size = new Size(111, 20);
             label1.TabIndex = 9;
-            label1.Text = "Batch Id";
+            label1.Text = "invoice number";
             label1.Click += label1_Click;
             // 
             // textBoxCurrentPrice
