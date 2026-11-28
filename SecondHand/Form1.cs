@@ -211,14 +211,17 @@ namespace SecondHand
                     int item_id = Convert.ToInt32(row.Cells["item_id"].Value);
                     string item_condition = row.Cells["item_condition"].Value.ToString();
                     string item_size = row.Cells["item_size"].Value.ToString();
-                    int initial_price = Convert.ToInt32(row.Cells["initial_price"].Value);
-                    int current_price = Convert.ToInt32(row.Cells["current_price"].Value);
+                    decimal initial_price = Convert.ToDecimal(row.Cells["initial_price"].Value);
+                    decimal current_price = Convert.ToDecimal(row.Cells["current_price"].Value);
                     DateOnly listing_date = (DateOnly)row.Cells["listing_date"].Value;
                     DateTime listing_dateTime = listing_date.ToDateTime(TimeOnly.MinValue);
                     string item_status = row.Cells["item_status"].Value.ToString();
                     int batch_id = Convert.ToInt32(row.Cells["batch_id"].Value);
+                    int category_id = Convert.ToInt32(row.Cells["category_id"].Value);
+                    string item_name = row.Cells["item_name"].Value.ToString();
+                    
 
-                    var editItem = new EditItemForm(item_id, item_condition, item_size, initial_price, current_price, listing_dateTime, item_status, batch_id);
+                    var editItem = new EditItemForm(item_id, item_condition, item_size, initial_price, current_price, listing_dateTime, item_status, batch_id, category_id, item_name);
                     editItem.ShowDialog();
                     LoadData("item");
                     break;
