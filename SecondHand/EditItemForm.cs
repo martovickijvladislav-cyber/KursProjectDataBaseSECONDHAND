@@ -15,7 +15,7 @@ namespace SecondHand
         private int _batchId;
         private int _itemId;
  
-        private string _conString = "Host=localhost;Port=5432;Database=secondhand;Username=postgres;Password=4sdr3423#22";
+        private string _conString = Db.ConnectionString;
         private DateTime _listingDate;
 
 

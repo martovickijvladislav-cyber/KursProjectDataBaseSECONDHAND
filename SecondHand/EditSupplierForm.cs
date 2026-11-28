@@ -11,7 +11,7 @@ namespace SecondHand
 {
     public partial class EditSupplierForm : Form
     {
-        private string conString = "Host=localhost;Port=5432;Database=secondhand;Username=postgres;Password=4sdr3423#22";
+        private string conString = Db.ConnectionString;
         private int id;
         private bool edit;
 

@@ -4,7 +4,7 @@ namespace SecondHand
 {
     public partial class Form1 : Form
     {
-        private string conString = "Host=localhost;Port=5432;Database=secondhand;Username=postgres;Password=4sdr3423#22";
+        private string conString = Db.ConnectionString;
         private NpgsqlDataAdapter adapter;
         private DataTable table;
         private BindingSource bs = new BindingSource();
