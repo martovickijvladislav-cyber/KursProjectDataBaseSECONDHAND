@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             menuStrip1 = new MenuStrip();
             вихідToolStripMenuItem = new ToolStripMenuItem();
             таблиціToolStripMenuItem = new ToolStripMenuItem();
@@ -51,6 +52,9 @@
             dataGridView1 = new DataGridView();
             button2 = new Button();
             textBox1 = new TextBox();
+            contextMenuStrip1 = new ContextMenuStrip(components);
+            textBoxЗнайтиMainForm = new TextBox();
+            buttonЗнайтиMainForm = new Button();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
@@ -83,63 +87,63 @@
             // поставщикиToolStripMenuItem
             // 
             поставщикиToolStripMenuItem.Name = "поставщикиToolStripMenuItem";
-            поставщикиToolStripMenuItem.Size = new Size(224, 26);
+            поставщикиToolStripMenuItem.Size = new Size(206, 26);
             поставщикиToolStripMenuItem.Text = "Поставщики";
             поставщикиToolStripMenuItem.Click += поставщикиToolStripMenuItem_Click;
             // 
             // партіїToolStripMenuItem
             // 
             партіїToolStripMenuItem.Name = "партіїToolStripMenuItem";
-            партіїToolStripMenuItem.Size = new Size(224, 26);
+            партіїToolStripMenuItem.Size = new Size(206, 26);
             партіїToolStripMenuItem.Text = "Партії";
             партіїToolStripMenuItem.Click += партіїToolStripMenuItem_Click;
             // 
             // товариToolStripMenuItem
             // 
             товариToolStripMenuItem.Name = "товариToolStripMenuItem";
-            товариToolStripMenuItem.Size = new Size(224, 26);
+            товариToolStripMenuItem.Size = new Size(206, 26);
             товариToolStripMenuItem.Text = "Товари";
             товариToolStripMenuItem.Click += товариToolStripMenuItem_Click;
             // 
             // категоріяToolStripMenuItem
             // 
             категоріяToolStripMenuItem.Name = "категоріяToolStripMenuItem";
-            категоріяToolStripMenuItem.Size = new Size(224, 26);
+            категоріяToolStripMenuItem.Size = new Size(206, 26);
             категоріяToolStripMenuItem.Text = "Категорії";
             категоріяToolStripMenuItem.Click += категоріяToolStripMenuItem_Click;
             // 
             // працівникиToolStripMenuItem
             // 
             працівникиToolStripMenuItem.Name = "працівникиToolStripMenuItem";
-            працівникиToolStripMenuItem.Size = new Size(224, 26);
+            працівникиToolStripMenuItem.Size = new Size(206, 26);
             працівникиToolStripMenuItem.Text = "Працівники";
             працівникиToolStripMenuItem.Click += працівникиToolStripMenuItem_Click;
             // 
             // переоцінкаToolStripMenuItem
             // 
             переоцінкаToolStripMenuItem.Name = "переоцінкаToolStripMenuItem";
-            переоцінкаToolStripMenuItem.Size = new Size(224, 26);
+            переоцінкаToolStripMenuItem.Size = new Size(206, 26);
             переоцінкаToolStripMenuItem.Text = "Переоцінка";
             переоцінкаToolStripMenuItem.Click += переоцінкаToolStripMenuItem_Click;
             // 
             // списанняToolStripMenuItem
             // 
             списанняToolStripMenuItem.Name = "списанняToolStripMenuItem";
-            списанняToolStripMenuItem.Size = new Size(224, 26);
+            списанняToolStripMenuItem.Size = new Size(206, 26);
             списанняToolStripMenuItem.Text = "Списання";
             списанняToolStripMenuItem.Click += списанняToolStripMenuItem_Click;
             // 
             // правилаСкидокToolStripMenuItem
             // 
             правилаСкидокToolStripMenuItem.Name = "правилаСкидокToolStripMenuItem";
-            правилаСкидокToolStripMenuItem.Size = new Size(224, 26);
+            правилаСкидокToolStripMenuItem.Size = new Size(206, 26);
             правилаСкидокToolStripMenuItem.Text = "Правила Скидок";
             правилаСкидокToolStripMenuItem.Click += правилаСкидокToolStripMenuItem_Click;
             // 
             // продажіToolStripMenuItem
             // 
             продажіToolStripMenuItem.Name = "продажіToolStripMenuItem";
-            продажіToolStripMenuItem.Size = new Size(224, 26);
+            продажіToolStripMenuItem.Size = new Size(206, 26);
             продажіToolStripMenuItem.Text = "продажі";
             продажіToolStripMenuItem.Click += продажіToolStripMenuItem_Click;
             // 
@@ -194,7 +198,7 @@
             // 
             // button1
             // 
-            button1.Location = new Point(630, 377);
+            button1.Location = new Point(618, 377);
             button1.Name = "button1";
             button1.Size = new Size(170, 41);
             button1.TabIndex = 1;
@@ -205,11 +209,11 @@
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(12, 31);
+            dataGridView1.Location = new Point(12, 53);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.Size = new Size(776, 340);
+            dataGridView1.Size = new Size(776, 318);
             dataGridView1.TabIndex = 2;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
@@ -230,11 +234,36 @@
             textBox1.Size = new Size(125, 27);
             textBox1.TabIndex = 4;
             // 
+            // contextMenuStrip1
+            // 
+            contextMenuStrip1.ImageScalingSize = new Size(20, 20);
+            contextMenuStrip1.Name = "contextMenuStrip1";
+            contextMenuStrip1.Size = new Size(61, 4);
+            // 
+            // textBoxЗнайтиMainForm
+            // 
+            textBoxЗнайтиMainForm.Location = new Point(663, 20);
+            textBoxЗнайтиMainForm.Name = "textBoxЗнайтиMainForm";
+            textBoxЗнайтиMainForm.Size = new Size(125, 27);
+            textBoxЗнайтиMainForm.TabIndex = 6;
+            // 
+            // buttonЗнайтиMainForm
+            // 
+            buttonЗнайтиMainForm.Location = new Point(554, 20);
+            buttonЗнайтиMainForm.Name = "buttonЗнайтиMainForm";
+            buttonЗнайтиMainForm.Size = new Size(94, 29);
+            buttonЗнайтиMainForm.TabIndex = 7;
+            buttonЗнайтиMainForm.Text = "Знайти";
+            buttonЗнайтиMainForm.UseVisualStyleBackColor = true;
+            buttonЗнайтиMainForm.Click += buttonЗнайтиMainForm_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(buttonЗнайтиMainForm);
+            Controls.Add(textBoxЗнайтиMainForm);
             Controls.Add(textBox1);
             Controls.Add(button2);
             Controls.Add(dataGridView1);
@@ -274,5 +303,8 @@
         private ToolStripMenuItem списанняToolStripMenuItem;
         private ToolStripMenuItem правилаСкидокToolStripMenuItem;
         private ToolStripMenuItem продажіToolStripMenuItem;
+        private ContextMenuStrip contextMenuStrip1;
+        private TextBox textBoxЗнайтиMainForm;
+        private Button buttonЗнайтиMainForm;
     }
 }

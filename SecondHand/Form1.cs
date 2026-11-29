@@ -12,6 +12,7 @@ namespace SecondHand
         private string _tableName;
 
 
+
         public Form1()
         {
             InitializeComponent();
@@ -21,6 +22,7 @@ namespace SecondHand
             Controls.Add(navigator);
             navigator.BindingSource = bs;
         }
+
         private void LoadData(string TableName)
         {
             using (NpgsqlConnection connection = new NpgsqlConnection(conString))
@@ -35,7 +37,7 @@ namespace SecondHand
                 switch (_tableName)
                 {
                     case "item":
-                        dataGridView1.ReadOnly = true; 
+                        dataGridView1.ReadOnly = true;
                         button1.Enabled = false; // змінити назву на більш приємну
                         dataGridView1.AllowUserToAddRows = false;
                         bs.AllowNew = false;
@@ -69,13 +71,13 @@ namespace SecondHand
                         _adapter = new NpgsqlDataAdapter(query, conString);
                         new NpgsqlCommandBuilder(_adapter);
 
-                       
+
                         _adapter.Fill(table);
 
                         break;
                 }
 
-                
+
             }
         }
 
@@ -191,7 +193,7 @@ namespace SecondHand
                 if (result == DialogResult.Yes)
                 {
                     sqlconn.Open();
-                    NpgsqlCommand command = new NpgsqlCommand("DELETE FROM " + _tableName + 
+                    NpgsqlCommand command = new NpgsqlCommand("DELETE FROM " + _tableName +
                         " WHERE " + _tableName + "_id = @id",
                         sqlconn);
                     command.Parameters.AddWithValue("id", id);
@@ -211,7 +213,7 @@ namespace SecondHand
                 {
                     MessageBox.Show("Неможливо видалити запис: на нього посилаються інші дані");
                 }
-                
+
             }
             catch (Exception ex)
             {
@@ -325,6 +327,56 @@ namespace SecondHand
         private void продажіToolStripMenuItem_Click(object sender, EventArgs e)
         {
             LoadData("sale");
+        }
+
+        private void buttonЗнайтиMainForm_Click(object sender, EventArgs e)
+        {
+            if (_tableName == "batch" || _tableName == "item")
+            {
+
+                if (textBoxЗнайтиMainForm.Text == "")
+                {
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                    {
+                        row.DefaultCellStyle.BackColor = Color.Empty;
+                    }
+                    return;
+                }
+            
+                if (int.TryParse(textBoxЗнайтиMainForm.Text, out int item_id)) 
+                {
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                    {
+                        if (Convert.ToInt32(row.Cells["item_id"].Value) == item_id)
+                        {
+                            row.DefaultCellStyle.BackColor = Color.LightYellow;
+                        }
+                        else
+                        {
+                            row.DefaultCellStyle.BackColor = Color.Empty;
+                        }
+                    }
+                }
+                else
+                {
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                    {
+                        if (row.Cells["item_name"].Value.ToString().Contains(textBoxЗнайтиMainForm.Text, StringComparison.OrdinalIgnoreCase))
+                        {
+                            row.DefaultCellStyle.BackColor = Color.LightYellow;
+                        }
+                        else
+                        {
+                            row.DefaultCellStyle.BackColor = Color.White;
+                        }
+                    }
+                
+                }
+            }
+            else
+            {
+                MessageBox.Show("функція доступна тільки для партії та товари");
+            }
         }
     }
 }
