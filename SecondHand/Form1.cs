@@ -142,14 +142,14 @@ namespace SecondHand
 
                 DialogResult result = MessageBox.Show(
                     "видалити?",
-                    "Підтверждення",
+                    "Підтвердження",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question
                 );
                 if (result == DialogResult.Yes)
                 {
                     sqlconn.Open();
-                    NpgsqlCommand command = new NpgsqlCommand("DELETE FROM " + _tableName + // TODO: Заборонити видалення всіх рядків в таблицях де PK береться для інших таблиць як FK
+                    NpgsqlCommand command = new NpgsqlCommand("DELETE FROM " + _tableName + 
                         " WHERE " + _tableName + "_id = @id",
                         sqlconn);
                     command.Parameters.AddWithValue("id", id);
@@ -158,9 +158,22 @@ namespace SecondHand
                 }
 
             }
+            catch (PostgresException ex) when (ex.SqlState == PostgresErrorCodes.RestrictViolation || ex.SqlState == PostgresErrorCodes.ForeignKeyViolation) // заборона видалення ключів які є десь як FK
+            {
+                if (_tableName == "batch")
+                {
+                    MessageBox.Show("Партію неможливо видалити: в ній є товари");
+
+                }
+                else
+                {
+                    MessageBox.Show("Неможливо видалити запис: на нього посилаються інші дані");
+                }
+                
+            }
             catch (Exception ex)
             {
-                MessageBox.Show("ERORR: " + ex.Message);
+                MessageBox.Show("Помилка: " + ex.Message);
             }
             finally
             {
