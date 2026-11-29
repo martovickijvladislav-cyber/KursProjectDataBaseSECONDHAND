@@ -219,7 +219,7 @@ namespace SecondHand
                     int batch_id = Convert.ToInt32(row.Cells["batch_id"].Value);
                     int category_id = Convert.ToInt32(row.Cells["category_id"].Value);
                     string item_name = row.Cells["item_name"].Value.ToString();
-                    
+
 
                     var editItem = new EditItemForm(item_id, item_condition, item_size, initial_price, current_price, listing_dateTime, item_status, batch_id, category_id, item_name);
                     editItem.ShowDialog();
@@ -235,6 +235,41 @@ namespace SecondHand
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
+        }
+
+        private void таблиціToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void категоріяToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            LoadData("category");
+        }
+
+        private void працівникиToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            LoadData("employee");
+        }
+
+        private void переоцінкаToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            LoadData("repricing");
+        }
+
+        private void списанняToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            LoadData("write_off");
+        }
+
+        private void правилаСкидокToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            LoadData("discount_rule");
+        }
+
+        private void продажіToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            LoadData("sale");
         }
     }
 }

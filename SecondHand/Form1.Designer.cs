@@ -34,6 +34,12 @@
             поставщикиToolStripMenuItem = new ToolStripMenuItem();
             партіїToolStripMenuItem = new ToolStripMenuItem();
             товариToolStripMenuItem = new ToolStripMenuItem();
+            категоріяToolStripMenuItem = new ToolStripMenuItem();
+            працівникиToolStripMenuItem = new ToolStripMenuItem();
+            переоцінкаToolStripMenuItem = new ToolStripMenuItem();
+            списанняToolStripMenuItem = new ToolStripMenuItem();
+            правилаСкидокToolStripMenuItem = new ToolStripMenuItem();
+            продажіToolStripMenuItem = new ToolStripMenuItem();
             партіїПостачальниківToolStripMenuItem = new ToolStripMenuItem();
             viewToolStripMenuItem = new ToolStripMenuItem();
             queryEditToolStripMenuItem = new ToolStripMenuItem();
@@ -68,31 +74,74 @@
             // 
             // таблиціToolStripMenuItem
             // 
-            таблиціToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { поставщикиToolStripMenuItem, партіїToolStripMenuItem, товариToolStripMenuItem });
+            таблиціToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { поставщикиToolStripMenuItem, партіїToolStripMenuItem, товариToolStripMenuItem, категоріяToolStripMenuItem, працівникиToolStripMenuItem, переоцінкаToolStripMenuItem, списанняToolStripMenuItem, правилаСкидокToolStripMenuItem, продажіToolStripMenuItem });
             таблиціToolStripMenuItem.Name = "таблиціToolStripMenuItem";
-            таблиціToolStripMenuItem.Size = new Size(78, 24);
-            таблиціToolStripMenuItem.Text = "Таблиці";
+            таблиціToolStripMenuItem.Size = new Size(90, 24);
+            таблиціToolStripMenuItem.Text = "елементи";
+            таблиціToolStripMenuItem.Click += таблиціToolStripMenuItem_Click;
             // 
             // поставщикиToolStripMenuItem
             // 
             поставщикиToolStripMenuItem.Name = "поставщикиToolStripMenuItem";
-            поставщикиToolStripMenuItem.Size = new Size(178, 26);
+            поставщикиToolStripMenuItem.Size = new Size(224, 26);
             поставщикиToolStripMenuItem.Text = "Поставщики";
             поставщикиToolStripMenuItem.Click += поставщикиToolStripMenuItem_Click;
             // 
             // партіїToolStripMenuItem
             // 
             партіїToolStripMenuItem.Name = "партіїToolStripMenuItem";
-            партіїToolStripMenuItem.Size = new Size(178, 26);
+            партіїToolStripMenuItem.Size = new Size(224, 26);
             партіїToolStripMenuItem.Text = "Партії";
             партіїToolStripMenuItem.Click += партіїToolStripMenuItem_Click;
             // 
             // товариToolStripMenuItem
             // 
             товариToolStripMenuItem.Name = "товариToolStripMenuItem";
-            товариToolStripMenuItem.Size = new Size(178, 26);
+            товариToolStripMenuItem.Size = new Size(224, 26);
             товариToolStripMenuItem.Text = "Товари";
             товариToolStripMenuItem.Click += товариToolStripMenuItem_Click;
+            // 
+            // категоріяToolStripMenuItem
+            // 
+            категоріяToolStripMenuItem.Name = "категоріяToolStripMenuItem";
+            категоріяToolStripMenuItem.Size = new Size(224, 26);
+            категоріяToolStripMenuItem.Text = "Категорії";
+            категоріяToolStripMenuItem.Click += категоріяToolStripMenuItem_Click;
+            // 
+            // працівникиToolStripMenuItem
+            // 
+            працівникиToolStripMenuItem.Name = "працівникиToolStripMenuItem";
+            працівникиToolStripMenuItem.Size = new Size(224, 26);
+            працівникиToolStripMenuItem.Text = "Працівники";
+            працівникиToolStripMenuItem.Click += працівникиToolStripMenuItem_Click;
+            // 
+            // переоцінкаToolStripMenuItem
+            // 
+            переоцінкаToolStripMenuItem.Name = "переоцінкаToolStripMenuItem";
+            переоцінкаToolStripMenuItem.Size = new Size(224, 26);
+            переоцінкаToolStripMenuItem.Text = "Переоцінка";
+            переоцінкаToolStripMenuItem.Click += переоцінкаToolStripMenuItem_Click;
+            // 
+            // списанняToolStripMenuItem
+            // 
+            списанняToolStripMenuItem.Name = "списанняToolStripMenuItem";
+            списанняToolStripMenuItem.Size = new Size(224, 26);
+            списанняToolStripMenuItem.Text = "Списання";
+            списанняToolStripMenuItem.Click += списанняToolStripMenuItem_Click;
+            // 
+            // правилаСкидокToolStripMenuItem
+            // 
+            правилаСкидокToolStripMenuItem.Name = "правилаСкидокToolStripMenuItem";
+            правилаСкидокToolStripMenuItem.Size = new Size(224, 26);
+            правилаСкидокToolStripMenuItem.Text = "Правила Скидок";
+            правилаСкидокToolStripMenuItem.Click += правилаСкидокToolStripMenuItem_Click;
+            // 
+            // продажіToolStripMenuItem
+            // 
+            продажіToolStripMenuItem.Name = "продажіToolStripMenuItem";
+            продажіToolStripMenuItem.Size = new Size(224, 26);
+            продажіToolStripMenuItem.Text = "продажі";
+            продажіToolStripMenuItem.Click += продажіToolStripMenuItem_Click;
             // 
             // партіїПостачальниківToolStripMenuItem
             // 
@@ -219,5 +268,11 @@
         private ToolStripMenuItem addToolStripMenuItem;
         private ToolStripMenuItem deleteToolStripMenuItem;
         private ToolStripMenuItem updateToolStripMenuItem;
+        private ToolStripMenuItem категоріяToolStripMenuItem;
+        private ToolStripMenuItem працівникиToolStripMenuItem;
+        private ToolStripMenuItem переоцінкаToolStripMenuItem;
+        private ToolStripMenuItem списанняToolStripMenuItem;
+        private ToolStripMenuItem правилаСкидокToolStripMenuItem;
+        private ToolStripMenuItem продажіToolStripMenuItem;
     }
 }
