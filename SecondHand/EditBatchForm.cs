@@ -36,7 +36,7 @@ namespace SecondHand
             }
         }
 
-        public EditBatchForm(int batchId, int supplierIdForBatch, int purchaseCostBatch, int invoiceNumberBatch, int batchWeight, DateTime receiptDateBatch)
+        public EditBatchForm(int batchId, int supplierIdForBatch, decimal purchaseCostBatch, string invoiceNumberBatch, decimal batchWeight, DateTime receiptDateBatch)
         {
             InitializeComponent();
             _edit = true;
@@ -66,19 +66,14 @@ namespace SecondHand
 
         private void okEditBatchFormButton_Click(object sender, EventArgs e)
         {
-            if (!int.TryParse(purchaseCostEditBatchFormTextBox.Text, out int purchaseCost))
+            if (!decimal.TryParse(purchaseCostEditBatchFormTextBox.Text, out decimal purchaseCost))
             {
                 MessageBox.Show("Введіть число до \"purchaseCost\"");
                 return;
             }
-            if (!int.TryParse(batchWeightEditBatchFormTextBox.Text, out int batchWeight))
+            if (!decimal.TryParse(batchWeightEditBatchFormTextBox.Text, out decimal batchWeight))
             {
                 MessageBox.Show("Введіть число до \"batchWeight\"");
-                return;
-            }
-            if (!int.TryParse(invoiceNumberEditBatchFormTextBox.Text, out int invoiceNumber))
-            {
-                MessageBox.Show("Введіть число до \"invoiceNumber\"");
                 return;
             }
             if (supplierEditBatchFormСomboBox.SelectedValue == null)
@@ -98,7 +93,7 @@ namespace SecondHand
 
                     command.Parameters.AddWithValue("purchase_cost", purchaseCost);
                     command.Parameters.AddWithValue("receipt_date", receiptDateEditBatchFormDateTimePicker.Value);
-                    command.Parameters.AddWithValue("invoice_number", invoiceNumber);
+                    command.Parameters.AddWithValue("invoice_number", invoiceNumberEditBatchFormTextBox.Text);
                     command.Parameters.AddWithValue("batch_weight", batchWeight);
                     command.Parameters.AddWithValue("supplier_id", supplierEditBatchFormСomboBox.SelectedValue);
                     command.Parameters.AddWithValue("batch_id", _batchId);
@@ -120,7 +115,7 @@ namespace SecondHand
 
                     command.Parameters.AddWithValue("purchase_cost", purchaseCost);
                     command.Parameters.AddWithValue("receipt_date", receiptDateEditBatchFormDateTimePicker.Value);
-                    command.Parameters.AddWithValue("invoice_number", invoiceNumber);
+                    command.Parameters.AddWithValue("invoice_number", invoiceNumberEditBatchFormTextBox.Text);
                     command.Parameters.AddWithValue("batch_weight", batchWeight);
                     command.Parameters.AddWithValue("supplier_id", supplierEditBatchFormСomboBox.SelectedValue);
 
@@ -134,6 +129,11 @@ namespace SecondHand
         private void CancelEditBatchFormButton_Click(object sender, EventArgs e)
         {
             Close();
+        }
+
+        private void EditBatchForm_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

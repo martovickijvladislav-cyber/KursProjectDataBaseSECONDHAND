@@ -169,6 +169,7 @@
             Controls.Add(okEditBatchFormButton);
             Name = "EditBatchForm";
             Text = "EditBatchForm";
+            Load += EditBatchForm_Load;
             ResumeLayout(false);
             PerformLayout();
         }

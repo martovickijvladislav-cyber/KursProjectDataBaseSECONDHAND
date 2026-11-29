@@ -183,7 +183,7 @@ namespace SecondHand
                     int supplierId = Convert.ToInt32(row.Cells["supplier_id"].Value);
                     string supplierName = row.Cells["supplier_name"].Value?.ToString() ?? "";
                     string supplierType = row.Cells["supplier_type"].Value?.ToString() ?? "";
-                    string supplierPhone = row.Cells["phone_number"].Value?.ToString() ?? "";
+                    string supplierPhone = row.Cells["supplier_phone"].Value?.ToString() ?? "";
                     string supplierEmail = row.Cells["supplier_email"].Value?.ToString() ?? "";
 
                     var edit = new EditSupplierForm(supplierId, supplierName, supplierType, supplierPhone, supplierEmail);
@@ -195,9 +195,9 @@ namespace SecondHand
 
                     int batchId = Convert.ToInt32(row.Cells["batch_id"].Value);
                     int supplierIdForBatch = Convert.ToInt32(row.Cells["supplier_id"].Value);
-                    int purchaseCostBatch = Convert.ToInt32(row.Cells["purchase_cost"].Value); // TODO: в майбутньому треба змінити на decimal для цін типу 79.90
-                    int invoiceNumberBatch = Convert.ToInt32(row.Cells["invoice_number"].Value);
-                    int batchWeight = Convert.ToInt32(row.Cells["batch_weight"].Value);
+                    decimal purchaseCostBatch = Convert.ToDecimal(row.Cells["purchase_cost"].Value); // TODO: в майбутньому треба змінити на decimal для цін типу 79.90
+                    string invoiceNumberBatch = row.Cells["invoice_number"].Value.ToString();
+                    decimal batchWeight = Convert.ToDecimal(row.Cells["batch_weight"].Value);
                     DateOnly receiptDateBatch = (DateOnly)row.Cells["receipt_date"].Value;
                     DateTime receiptDateTimeBatch = receiptDateBatch.ToDateTime(TimeOnly.MinValue); // перетворення з DateOnly в DateTime  
 

@@ -48,12 +48,12 @@ namespace SecondHand
                     {
                         sqlconn.Open();
                         NpgsqlCommand command = new NpgsqlCommand("UPDATE supplier " +
-                            "SET supplier_name = @supplier_name, phone_number = @phone_number, supplier_email = @supplier_email, supplier_type = @supplier_type " +
+                            "SET supplier_name = @supplier_name, supplier_phone = @supplier_phone, supplier_email = @supplier_email, supplier_type = @supplier_type " +
                             "WHERE supplier_id = @supplier_id;",
                             sqlconn);
 
                         command.Parameters.AddWithValue("supplier_name", textBox_supplier_name.Text);
-                        command.Parameters.AddWithValue("phone_number", textBox_phone_number.Text);
+                        command.Parameters.AddWithValue("supplier_phone", textBox_phone_number.Text);
                         command.Parameters.AddWithValue("supplier_email", textBox_supplier_email.Text);
                         command.Parameters.AddWithValue("supplier_type", comboBox_supplier_type.Text);
                         command.Parameters.AddWithValue("supplier_id", id);
@@ -66,12 +66,12 @@ namespace SecondHand
                     {
                         sqlconn.Open();
                         NpgsqlCommand command = new NpgsqlCommand("INSERT INTO supplier " +
-                            "(supplier_name, phone_number, supplier_email, supplier_type) " +
-                            "VALUES (@supplier_name, @phone_number, @supplier_email, @supplier_type)",
+                            "(supplier_name, supplier_phone, supplier_email, supplier_type) " +
+                            "VALUES (@supplier_name, @supplier_phone, @supplier_email, @supplier_type)",
                             sqlconn);
 
                         command.Parameters.AddWithValue("supplier_name", textBox_supplier_name.Text);
-                        command.Parameters.AddWithValue("phone_number", textBox_phone_number.Text);
+                        command.Parameters.AddWithValue("supplier_phone", textBox_phone_number.Text);
                         command.Parameters.AddWithValue("supplier_email", textBox_supplier_email.Text);
                         command.Parameters.AddWithValue("supplier_type", comboBox_supplier_type.Text);
 
