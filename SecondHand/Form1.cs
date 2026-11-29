@@ -5,7 +5,7 @@ namespace SecondHand
     public partial class Form1 : Form
     {
         private string conString = Db.ConnectionString;
-        private NpgsqlDataAdapter adapter;
+        private NpgsqlDataAdapter _adapter;
         private DataTable table;
         private BindingSource bs = new BindingSource();
         private BindingNavigator navigator;
@@ -25,15 +25,57 @@ namespace SecondHand
         {
             using (NpgsqlConnection connection = new NpgsqlConnection(conString))
             {
-                adapter = new NpgsqlDataAdapter($"SELECT * FROM \"{TableName}\"", conString);
-                new NpgsqlCommandBuilder(adapter);
+                _tableName = TableName;
 
                 table = new DataTable();
-                adapter.Fill(table);
-
                 bs.DataSource = table;
                 dataGridView1.DataSource = bs;
-                _tableName = TableName;
+
+                string query;
+                switch (_tableName)
+                {
+                    case "item":
+                        dataGridView1.ReadOnly = true; 
+                        button1.Enabled = false; // змінити назву на більш приємну
+                        dataGridView1.AllowUserToAddRows = false;
+                        bs.AllowNew = false;
+
+                        query = @"SELECT item.item_id, item.item_name, item.item_size, item.item_condition, 
+                            item.initial_price, item.current_price, item.listing_date, 
+                            item.item_status, item.batch_id, item.category_id, batch.invoice_number,
+                            category.category_name, supplier.supplier_name, 
+                            COALESCE(write_off.write_off_date - item.listing_date,
+	                            sale.sale_date - item.listing_date,
+	                            CURRENT_DATE - item.listing_date 
+                            ) as ""днів у продажу"", 
+                            ROUND((initial_price - current_price) / initial_price * 100) as ""відсоток зниження""
+
+                            FROM public.item
+                            JOIN batch ON batch.batch_id = item.batch_id
+                            JOIN category on category.category_id = item.category_id
+                            JOIN supplier on supplier.supplier_id = batch.supplier_id
+                            LEFT JOIN public.write_off on item.item_id = write_off.item_id
+                            left join public.sale on sale.item_id = item.item_id
+                            ";
+                        _adapter = new NpgsqlDataAdapter(query, connection);
+                        _adapter.Fill(table);
+                        break;
+                    default: // додати для батч
+                        dataGridView1.ReadOnly = false;
+                        button1.Enabled = true; // змінити назву на більш приємну
+                        dataGridView1.AllowUserToAddRows = true;
+                        bs.AllowNew = true;
+                        query = $"SELECT * FROM \"{TableName}\"";
+                        _adapter = new NpgsqlDataAdapter(query, conString);
+                        new NpgsqlCommandBuilder(_adapter);
+
+                       
+                        _adapter.Fill(table);
+
+                        break;
+                }
+
+                
             }
         }
 
@@ -64,7 +106,7 @@ namespace SecondHand
             try
             {
                 bs.EndEdit();
-                adapter.Update(table);
+                _adapter.Update(table);
                 MessageBox.Show("Зміни збережено");
             }
             catch (Exception ex)
