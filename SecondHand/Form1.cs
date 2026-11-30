@@ -10,6 +10,7 @@ namespace SecondHand
         private BindingSource bs = new BindingSource();
         private BindingNavigator navigator;
         private string _tableName;
+        private string _searchText = "";
 
 
 
@@ -22,12 +23,49 @@ namespace SecondHand
             Controls.Add(navigator);
             navigator.BindingSource = bs;
         }
+        private void SetReadOnlyMode(bool readOnly)
+        {
+            dataGridView1.ReadOnly = readOnly;
+            dataGridView1.AllowUserToAddRows = !readOnly;
+            bs.AllowNew = !readOnly;
+            buttonЗберегтиЗміниMainForm.Enabled = !readOnly;
+            navigator.DeleteItem.Visible = !readOnly;
+
+        }
+        private bool RowMatches(DataGridViewRow row)
+        {
+            switch (_tableName)
+            {
+                case "batch":
+                    return (row.Cells["invoice_number"].Value.ToString().Contains(_searchText, StringComparison.OrdinalIgnoreCase)
+                        || row.Cells["supplier_name"].Value.ToString().Contains(_searchText, StringComparison.OrdinalIgnoreCase));
+                case "item":
+                    return (int.TryParse(_searchText, out int id) && Convert.ToInt32(row.Cells["item_id"].Value) == id)
+                        || row.Cells["item_name"].Value.ToString().Contains(_searchText, StringComparison.OrdinalIgnoreCase);
+
+                default:
+                    return false;
+            }
+        }
+        private void HighlightSearch()
+        {
+            foreach (DataGridViewRow row in dataGridView1.Rows)
+            {
+                if (_searchText != "" && RowMatches(row))
+                    row.DefaultCellStyle.BackColor = Color.LightYellow;
+                else
+                    row.DefaultCellStyle.BackColor = Color.Empty;
+            }
+        }
 
         private void LoadData(string TableName)
-        {
+        {   
+            _searchText = "";
+            textBoxЗнайтиMainForm.Text = "";
             using (NpgsqlConnection connection = new NpgsqlConnection(conString))
             {
                 _tableName = TableName;
+
 
                 table = new DataTable();
                 bs.DataSource = table;
@@ -37,10 +75,6 @@ namespace SecondHand
                 switch (_tableName)
                 {
                     case "item":
-                        dataGridView1.ReadOnly = true;
-                        button1.Enabled = false; // змінити назву на більш приємну
-                        dataGridView1.AllowUserToAddRows = false;
-                        bs.AllowNew = false;
 
                         query = @"SELECT item.item_id, item.item_name, item.item_size, item.item_condition, 
                             item.initial_price, item.current_price, item.listing_date, 
@@ -61,19 +95,34 @@ namespace SecondHand
                             ";
                         _adapter = new NpgsqlDataAdapter(query, connection);
                         _adapter.Fill(table);
+
+                        SetReadOnlyMode(true);
                         break;
-                    default: // додати для батч
-                        dataGridView1.ReadOnly = false;
-                        button1.Enabled = true; // змінити назву на більш приємну
-                        dataGridView1.AllowUserToAddRows = true;
-                        bs.AllowNew = true;
+                    case "batch":
+                        query = @"SELECT batch.batch_id, batch.invoice_number, 
+                            batch.receipt_date, batch.batch_weight, batch.purchase_cost, 
+                            batch.supplier_id, supplier.supplier_name,
+                            COALESCE(SUM(item.initial_price), 0) as ""загальна вартість""
+                            FROM public.batch
+                            join supplier on batch.supplier_id = supplier.supplier_id
+                            left join item on batch.batch_id = item.batch_id
+                            GROUP BY batch.batch_id, supplier.supplier_id
+                            ORDER BY batch.batch_id";
+
+
+                        _adapter = new NpgsqlDataAdapter(query, connection);
+                        _adapter.Fill(table);
+                        SetReadOnlyMode(true);
+                        break;
+
+                    default:
+
                         query = $"SELECT * FROM \"{TableName}\"";
                         _adapter = new NpgsqlDataAdapter(query, conString);
                         new NpgsqlCommandBuilder(_adapter);
 
-
                         _adapter.Fill(table);
-
+                        SetReadOnlyMode(false);
                         break;
                 }
 
@@ -331,52 +380,18 @@ namespace SecondHand
 
         private void buttonЗнайтиMainForm_Click(object sender, EventArgs e)
         {
-            if (_tableName == "batch" || _tableName == "item")
+            if (_tableName != "item" && _tableName != "batch")
             {
+                MessageBox.Show("Пошук працює тільки для товарів та партій");
+                return;
+            }
+            _searchText = textBoxЗнайтиMainForm.Text.Trim();
+            HighlightSearch();
+        }
 
-                if (textBoxЗнайтиMainForm.Text == "")
-                {
-                    foreach (DataGridViewRow row in dataGridView1.Rows)
-                    {
-                        row.DefaultCellStyle.BackColor = Color.Empty;
-                    }
-                    return;
-                }
-            
-                if (int.TryParse(textBoxЗнайтиMainForm.Text, out int item_id)) 
-                {
-                    foreach (DataGridViewRow row in dataGridView1.Rows)
-                    {
-                        if (Convert.ToInt32(row.Cells["item_id"].Value) == item_id)
-                        {
-                            row.DefaultCellStyle.BackColor = Color.LightYellow;
-                        }
-                        else
-                        {
-                            row.DefaultCellStyle.BackColor = Color.Empty;
-                        }
-                    }
-                }
-                else
-                {
-                    foreach (DataGridViewRow row in dataGridView1.Rows)
-                    {
-                        if (row.Cells["item_name"].Value.ToString().Contains(textBoxЗнайтиMainForm.Text, StringComparison.OrdinalIgnoreCase))
-                        {
-                            row.DefaultCellStyle.BackColor = Color.LightYellow;
-                        }
-                        else
-                        {
-                            row.DefaultCellStyle.BackColor = Color.White;
-                        }
-                    }
-                
-                }
-            }
-            else
-            {
-                MessageBox.Show("функція доступна тільки для партії та товари");
-            }
+        private void dataGridView1_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            HighlightSearch();
         }
     }
 }

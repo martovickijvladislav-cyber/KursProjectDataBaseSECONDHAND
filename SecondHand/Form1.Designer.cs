@@ -48,7 +48,7 @@
             addToolStripMenuItem = new ToolStripMenuItem();
             deleteToolStripMenuItem = new ToolStripMenuItem();
             updateToolStripMenuItem = new ToolStripMenuItem();
-            button1 = new Button();
+            buttonЗберегтиЗміниMainForm = new Button();
             dataGridView1 = new DataGridView();
             button2 = new Button();
             textBox1 = new TextBox();
@@ -196,15 +196,15 @@
             updateToolStripMenuItem.Text = "Update";
             updateToolStripMenuItem.Click += updateToolStripMenuItem_Click;
             // 
-            // button1
+            // buttonЗберегтиЗміниMainForm
             // 
-            button1.Location = new Point(618, 377);
-            button1.Name = "button1";
-            button1.Size = new Size(170, 41);
-            button1.TabIndex = 1;
-            button1.Text = "Зберегти зміни";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            buttonЗберегтиЗміниMainForm.Location = new Point(618, 377);
+            buttonЗберегтиЗміниMainForm.Name = "buttonЗберегтиЗміниMainForm";
+            buttonЗберегтиЗміниMainForm.Size = new Size(170, 41);
+            buttonЗберегтиЗміниMainForm.TabIndex = 1;
+            buttonЗберегтиЗміниMainForm.Text = "Зберегти зміни";
+            buttonЗберегтиЗміниMainForm.UseVisualStyleBackColor = true;
+            buttonЗберегтиЗміниMainForm.Click += button1_Click;
             // 
             // dataGridView1
             // 
@@ -216,6 +216,7 @@
             dataGridView1.Size = new Size(776, 318);
             dataGridView1.TabIndex = 2;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
+            dataGridView1.DataBindingComplete += dataGridView1_DataBindingComplete;
             // 
             // button2
             // 
@@ -267,7 +268,7 @@
             Controls.Add(textBox1);
             Controls.Add(button2);
             Controls.Add(dataGridView1);
-            Controls.Add(button1);
+            Controls.Add(buttonЗберегтиЗміниMainForm);
             Controls.Add(menuStrip1);
             Name = "Form1";
             Text = "Form1";
@@ -286,7 +287,7 @@
         private ToolStripMenuItem поставщикиToolStripMenuItem;
         private ToolStripMenuItem партіїToolStripMenuItem;
         private ToolStripMenuItem товариToolStripMenuItem;
-        private Button button1;
+        private Button buttonЗберегтиЗміниMainForm;
         private DataGridView dataGridView1;
         private ToolStripMenuItem партіїПостачальниківToolStripMenuItem;
         private Button button2;
