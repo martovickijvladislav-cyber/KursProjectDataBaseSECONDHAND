@@ -23,15 +23,6 @@ namespace SecondHand
             Controls.Add(navigator);
             navigator.BindingSource = bs;
 
-            // ── ВРЕМЕННЫЙ ТЕСТ, потом удалить ──
-            var f = new ItemFilter();
-            f.Categories.Add("Взуття");
-            f.Conditions.Add("новий");
-            f.Conditions.Add("добрий");
-            f.PriceFrom = 500.5m;
-            f.DaysTo = 60;
-            MessageBox.Show(f.ToFilterString());
-            // ── конец теста ──
         }
         private void SetReadOnlyMode(bool readOnly)
         {
