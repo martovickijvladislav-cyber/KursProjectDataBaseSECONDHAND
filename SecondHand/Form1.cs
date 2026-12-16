@@ -11,8 +11,7 @@ namespace SecondHand
         private BindingNavigator navigator;
         private string _tableName;
         private string _searchText = "";
-
-
+        private ItemFilter _itemFilter = new ItemFilter();
 
         public Form1()
         {
@@ -59,8 +58,18 @@ namespace SecondHand
             }
         }
 
+        // накладає на грід збережений фільтр поточної таблиці
+        private void ApplyCurrentFilter()
+        {
+            string filter = "";
+            if (_tableName == "item") filter = _itemFilter.ToFilterString();
+            bs.Filter = filter;
+            buttonClearFilter.Enabled = filter != "";
+        }
+
         private void LoadData(string TableName)
-        {   
+        {
+            bs.RemoveFilter(); // старий фільтр посилається на стовпці попередньої таблиці
             _searchText = "";
             textBoxЗнайтиMainForm.Text = "";
             using (NpgsqlConnection connection = new NpgsqlConnection(conString))
@@ -80,6 +89,7 @@ namespace SecondHand
                         query = @"SELECT item.item_id, item.item_name, item.item_size, item.item_condition, 
                             item.initial_price, item.current_price, item.listing_date, 
                             item.item_status, item.batch_id, item.category_id, batch.invoice_number,
+                            batch.receipt_date::timestamp as receipt_date,
                             category.category_name, supplier.supplier_name, 
                             COALESCE(write_off.write_off_date - item.listing_date,
 	                            sale.sale_date - item.listing_date,
@@ -101,7 +111,7 @@ namespace SecondHand
                         break;
                     case "batch":
                         query = @"SELECT batch.batch_id, batch.invoice_number, 
-                            batch.receipt_date, batch.batch_weight, batch.purchase_cost, 
+                            batch.receipt_date::timestamp as receipt_date, batch.batch_weight, batch.purchase_cost, 
                             batch.supplier_id, supplier.supplier_name,
                             COALESCE(SUM(item.initial_price), 0) as ""загальна вартість""
                             FROM public.batch
@@ -127,7 +137,7 @@ namespace SecondHand
                         break;
                 }
 
-
+                ApplyCurrentFilter();
             }
         }
 
@@ -305,8 +315,7 @@ namespace SecondHand
                     decimal purchaseCostBatch = Convert.ToDecimal(row.Cells["purchase_cost"].Value); // TODO: в майбутньому треба змінити на decimal для цін типу 79.90
                     string invoiceNumberBatch = row.Cells["invoice_number"].Value.ToString();
                     decimal batchWeight = Convert.ToDecimal(row.Cells["batch_weight"].Value);
-                    DateOnly receiptDateBatch = (DateOnly)row.Cells["receipt_date"].Value;
-                    DateTime receiptDateTimeBatch = receiptDateBatch.ToDateTime(TimeOnly.MinValue); // перетворення з DateOnly в DateTime  
+                    DateTime receiptDateTimeBatch = Convert.ToDateTime(row.Cells["receipt_date"].Value);
 
                     var editBatch = new EditBatchForm(batchId, supplierIdForBatch, purchaseCostBatch, invoiceNumberBatch, batchWeight, receiptDateTimeBatch);
                     editBatch.ShowDialog();
@@ -393,6 +402,34 @@ namespace SecondHand
         private void dataGridView1_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
         {
             HighlightSearch();
+        }
+
+        private void buttonApplyFilter_Click(object sender, EventArgs e)
+        {
+            if (_tableName != "item")
+            {
+                MessageBox.Show("Фільтр працює тільки для товарів");
+                return;
+            }
+            if (table.Rows.Count == 0)
+            {
+                MessageBox.Show("Таблиця порожня, фільтрувати нічого");
+                return;
+            }
+
+            if (_tableName == "item")
+            {
+                using var form = new FilterItemForm(_itemFilter, table);
+                if (form.ShowDialog() != DialogResult.OK) return;
+                _itemFilter = form.Filter;
+            }
+            ApplyCurrentFilter();
+        }
+
+        private void buttonClearFilter_Click(object sender, EventArgs e)
+        {
+            if (_tableName == "item") _itemFilter = new ItemFilter();
+            ApplyCurrentFilter();
         }
     }
 }

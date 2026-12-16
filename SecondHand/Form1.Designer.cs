@@ -55,6 +55,8 @@
             contextMenuStrip1 = new ContextMenuStrip(components);
             textBoxЗнайтиMainForm = new TextBox();
             buttonЗнайтиMainForm = new Button();
+            buttonApplyFilter = new Button();
+            buttonClearFilter = new Button();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
@@ -258,11 +260,34 @@
             buttonЗнайтиMainForm.UseVisualStyleBackColor = true;
             buttonЗнайтиMainForm.Click += buttonЗнайтиMainForm_Click;
             // 
+            // buttonApplyFilter
+            // 
+            buttonApplyFilter.Location = new Point(318, 377);
+            buttonApplyFilter.Name = "buttonApplyFilter";
+            buttonApplyFilter.Size = new Size(193, 29);
+            buttonApplyFilter.TabIndex = 8;
+            buttonApplyFilter.Text = "Накласти фільтр";
+            buttonApplyFilter.UseVisualStyleBackColor = true;
+            buttonApplyFilter.Click += buttonApplyFilter_Click;
+            // 
+            // buttonClearFilter
+            // 
+            buttonClearFilter.Enabled = false;
+            buttonClearFilter.Location = new Point(318, 409);
+            buttonClearFilter.Name = "buttonClearFilter";
+            buttonClearFilter.Size = new Size(193, 29);
+            buttonClearFilter.TabIndex = 9;
+            buttonClearFilter.Text = "Зняти фільтр";
+            buttonClearFilter.UseVisualStyleBackColor = true;
+            buttonClearFilter.Click += buttonClearFilter_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(buttonClearFilter);
+            Controls.Add(buttonApplyFilter);
             Controls.Add(buttonЗнайтиMainForm);
             Controls.Add(textBoxЗнайтиMainForm);
             Controls.Add(textBox1);
@@ -307,5 +332,7 @@
         private ContextMenuStrip contextMenuStrip1;
         private TextBox textBoxЗнайтиMainForm;
         private Button buttonЗнайтиMainForm;
+        private Button buttonApplyFilter;
+        private Button buttonClearFilter;
     }
 }
