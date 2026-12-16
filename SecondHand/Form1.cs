@@ -12,6 +12,7 @@ namespace SecondHand
         private string _tableName;
         private string _searchText = "";
         private ItemFilter _itemFilter = new ItemFilter();
+        private BatchFilter _batchFilter = new BatchFilter();
 
         public Form1()
         {
@@ -63,6 +64,7 @@ namespace SecondHand
         {
             string filter = "";
             if (_tableName == "item") filter = _itemFilter.ToFilterString();
+            if (_tableName == "batch") filter = _batchFilter.ToFilterString();
             bs.Filter = filter;
             buttonClearFilter.Enabled = filter != "";
         }
@@ -406,7 +408,7 @@ namespace SecondHand
 
         private void buttonApplyFilter_Click(object sender, EventArgs e)
         {
-            if (_tableName != "item")
+            if (_tableName != "item" && _tableName != "batch")
             {
                 MessageBox.Show("Фільтр працює тільки для товарів");
                 return;
@@ -423,12 +425,22 @@ namespace SecondHand
                 if (form.ShowDialog() != DialogResult.OK) return;
                 _itemFilter = form.Filter;
             }
+            if (_tableName == "batch")
+            {
+                using var form = new FilterBatchForm(_batchFilter, table);
+                if (form.ShowDialog() != DialogResult.OK) return;
+                _batchFilter = form.Filter;
+
+
+            }
             ApplyCurrentFilter();
         }
 
         private void buttonClearFilter_Click(object sender, EventArgs e)
         {
             if (_tableName == "item") _itemFilter = new ItemFilter();
+            if (_tableName == "batch") _batchFilter = new BatchFilter();
+
             ApplyCurrentFilter();
         }
     }
