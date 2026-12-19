@@ -443,5 +443,40 @@ namespace SecondHand
 
             ApplyCurrentFilter();
         }
+
+        private void buttonReprice_Click(object sender, EventArgs e)
+        {
+            var answer = MessageBox.Show(
+                "Застосувати правила знижок до всіх товарів у продажу?\nЦіни буде знижено, а зміни записано в журнал переоцінки.",
+                "Автопереоцінка", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (answer != DialogResult.Yes) return;
+
+            try
+            {
+                int count = Repricing.Run();
+                MessageBox.Show(count == 0
+                    ? "Усі ціни вже актуальні, переоцінка не потрібна."
+                    : $"Переоцінено товарів: {count}.",
+                    "Автопереоцінка", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                if (_tableName != null) LoadData(_tableName);
+            }
+            catch (Exception ex) // видалити
+            {
+                // Збираємо весь ланцюжок вкладених винятків, щоб побачити справжню причину
+                string details = "";
+                for (Exception? inner = ex; inner != null; inner = inner.InnerException)
+                    details += inner.GetType().Name + ": " + inner.Message + "\n";
+
+                MessageBox.Show("Не вдалося виконати переоцінку, зміни скасовано.\n" + details,
+                    "Помилка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void статистикаToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using var form = new StatisticsForm();
+            form.ShowDialog(this);
+        }
     }
 }

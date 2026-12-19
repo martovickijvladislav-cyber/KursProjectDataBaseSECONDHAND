@@ -43,6 +43,7 @@
             продажіToolStripMenuItem = new ToolStripMenuItem();
             партіїПостачальниківToolStripMenuItem = new ToolStripMenuItem();
             viewToolStripMenuItem = new ToolStripMenuItem();
+            статистикаToolStripMenuItem = new ToolStripMenuItem();
             queryEditToolStripMenuItem = new ToolStripMenuItem();
             editFormToolStripMenuItem = new ToolStripMenuItem();
             addToolStripMenuItem = new ToolStripMenuItem();
@@ -57,6 +58,7 @@
             buttonЗнайтиMainForm = new Button();
             buttonApplyFilter = new Button();
             buttonClearFilter = new Button();
+            buttonReprice = new Button();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
@@ -64,7 +66,7 @@
             // menuStrip1
             // 
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { вихідToolStripMenuItem, таблиціToolStripMenuItem, партіїПостачальниківToolStripMenuItem, viewToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { вихідToolStripMenuItem, таблиціToolStripMenuItem, партіїПостачальниківToolStripMenuItem, статистикаToolStripMenuItem, viewToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(800, 28);
@@ -155,6 +157,13 @@
             партіїПостачальниківToolStripMenuItem.Size = new Size(175, 24);
             партіїПостачальниківToolStripMenuItem.Text = "партії постачальників";
             партіїПостачальниківToolStripMenuItem.Click += партіїПостачальниківToolStripMenuItem_Click;
+            // 
+            // статистикаToolStripMenuItem
+            // 
+            статистикаToolStripMenuItem.Name = "статистикаToolStripMenuItem";
+            статистикаToolStripMenuItem.Size = new Size(95, 24);
+            статистикаToolStripMenuItem.Text = "Статистика";
+            статистикаToolStripMenuItem.Click += статистикаToolStripMenuItem_Click;
             // 
             // viewToolStripMenuItem
             // 
@@ -281,11 +290,22 @@
             buttonClearFilter.UseVisualStyleBackColor = true;
             buttonClearFilter.Click += buttonClearFilter_Click;
             // 
+            // buttonReprice
+            // 
+            buttonReprice.Location = new Point(517, 377);
+            buttonReprice.Name = "buttonReprice";
+            buttonReprice.Size = new Size(95, 61);
+            buttonReprice.TabIndex = 10;
+            buttonReprice.Text = "Авто-переоцінка";
+            buttonReprice.UseVisualStyleBackColor = true;
+            buttonReprice.Click += buttonReprice_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(buttonReprice);
             Controls.Add(buttonClearFilter);
             Controls.Add(buttonApplyFilter);
             Controls.Add(buttonЗнайтиMainForm);
@@ -318,6 +338,7 @@
         private Button button2;
         private TextBox textBox1;
         private ToolStripMenuItem viewToolStripMenuItem;
+        private ToolStripMenuItem статистикаToolStripMenuItem;
         private ToolStripMenuItem queryEditToolStripMenuItem;
         private ToolStripMenuItem editFormToolStripMenuItem;
         private ToolStripMenuItem addToolStripMenuItem;
@@ -334,5 +355,6 @@
         private Button buttonЗнайтиMainForm;
         private Button buttonApplyFilter;
         private Button buttonClearFilter;
+        private Button buttonReprice;
     }
 }
